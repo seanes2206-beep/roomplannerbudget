@@ -408,7 +408,6 @@ export function App() {
     offsetXM: number;
     offsetYM: number;
   } | null>(null);
-  const nextFurnitureIdRef = useRef(0);
 
   const safeLengthM = clamp(
     Number.isFinite(roomLengthM) ? roomLengthM : 4.5,
@@ -428,8 +427,7 @@ export function App() {
   }, []);
 
   const addFurniture = (catalogItem: CatalogItem) => {
-    nextFurnitureIdRef.current += 1;
-    const newId = `${catalogItem.id}-${nextFurnitureIdRef.current}`;
+    const newId = `${catalogItem.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const offset = (items.length % 5) * 0.25;
     const maxX = Math.max(0, safeLengthM - catalogItem.widthM);
     const maxY = Math.max(0, safeWidthM - catalogItem.depthM);
